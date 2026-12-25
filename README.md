@@ -1,5 +1,7 @@
 # Anomaly and Novelty Detection
 
+An anomaly can be an outlier in a sample, a new observation outside a reference population or an unusual sequence of otherwise familiar events. The methods below differ in what they assume about normal data, which labels they use and how they turn scores into alerts.
+
 ## Detection targets and supervision
 
 - **Outlier versus novelty detection** - Outlier detection fits potentially contaminated observations; novelty detection learns a reference population and scores new inputs. The training contamination and availability of labels define different tasks. [docs](<https://scikit-learn.org/stable/modules/outlier_detection.html>).
@@ -51,11 +53,14 @@
 
 ## Comparative evidence and evaluation
 
+Which examples receive labels, and what counts as a correct alert? For how prevalence affects precision, see [classification metrics](https://mlpapers.org/evaluation/#metrics-and-scoring-rules).
+
 - **Rare-event metrics** - Davis and Goadrich show why precision-recall curves reveal failures concealed by small false-positive rates on imbalanced data. They prove that ROC dominance and precision-recall dominance are equivalent; optimizing their areas is not equivalent. [Davis and Goadrich 2006](<https://ftp.cs.wisc.edu/machine-learning/shavlik-group/davis.icml06.pdf> "The relationship between Precision-Recall and ROC curves; ICML").
 - **Dataset artifacts** - Wu and Keogh identify labeling and construction flaws in widely used time-series benchmarks and introduce the UCR anomaly archive. Their criticism concerns examined datasets; it does not invalidate all temporal detection. [Wu and Keogh 2021](<https://arxiv.org/abs/2009.13807> "Current Time Series Anomaly Detection Benchmarks are Flawed and are Creating the Illusion of Progress; TKDE").
 - **ADBench** - Compares 30 detectors on 57 datasets. No tested unsupervised detector dominates across datasets; revealing 1% of anomaly labels lets most tested semi-supervised methods beat the best unsupervised baseline. [Han et al. 2022](<https://arxiv.org/abs/2206.09426> "ADBench: Anomaly Detection Benchmark; NeurIPS").
 - **Point adjustment** - Crediting an entire true anomaly segment after one detected point can inflate F1, even for random scores. Report unadjusted scores and the exact event-credit rule. [Kim et al. 2022](<https://arxiv.org/abs/2109.05257> "Towards a Rigorous Evaluation of Time-series Anomaly Detection; AAAI").
 - **MVTec AD 2** - Adds eight industrial scenarios, including small defects and lighting changes. Heckler-Kram et al. report tested methods below 60% average AU-PRO; earlier near-saturated benchmarks conceal these difficulties. [Heckler-Kram et al. 2026](<https://arxiv.org/abs/2503.21622> "The MVTec AD 2 Dataset: Advanced Scenarios for Unsupervised Anomaly Detection; IJCV").
+- **Five labeled anomalies** - At 2% prevalence on 328 held-out tasks (312 one-vs-rest), training logistic regression gave 0.121 normalized average precision versus 0.082 for detector selection using the same labels. On the 16 semantic tasks the gap narrowed to 0.171 versus 0.160. [Apartsin and Aperstein 2026](<https://arxiv.org/abs/2612.01629v1> "Few Anomaly Labels Are Better Spent on Training Than on Detector Selection; arXiv").
 
 <a id="software-and-surveys"></a>
 
